@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Планер поездок</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Планер поездок</h1>
+
+    <section class="trip-form">
+      <h2>Добавить новую поездку</h2>
+      <form id="trip-form">
+        <label for="trip-destination">Пункт назначения:</label>
+        <input
+          type="text"
+          id="trip-destination"
+          placeholder="Введите место поездки"
+          required
+        />
+
+        <label for="trip-date">Дата поездки:</label>
+        <input type="date" id="trip-date" required />
+
+        <label for="trip-notes">Заметки:</label>
+        <textarea
+          id="trip-notes"
+          placeholder="Добавьте заметку..."
+          rows="3"
+        ></textarea>
+
+        <fieldset>
+          <legend>Статус поездки:</legend>
+          <label>
+            <input
+              type="radio"
+              name="trip-status"
+              value="Planned"
+              required
+            />
+            Запланировано
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="trip-status"
+              value="Completed"
+              required
+            />
+            Выполнено
+          </label>
+        </fieldset>
+
+        <button type="submit">Добавить поездку</button>
+      </form>
+    </section>
+
+    <section class="trip-filter">
+      <h2>Фильтр поездок</h2>
+
+      <label for="date-filter">Фильтр по дате:</label>
+      <input type="date" id="date-filter" />
+
+      <label>
+        <input type="checkbox" id="completed-filter" />
+        Показывать только завершенные поездки
+      </label>
+    </section>
+
+    <section class="trip-list">
+      <h2>Список поездок</h2>
+      <ul id="trip-list"></ul>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
